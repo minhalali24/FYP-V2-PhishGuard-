@@ -1,0 +1,435 @@
+/* PhishGuard Warning Page - Compact Single View */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Light Mode (Default) */
+    --bg: #e7f2ff;
+    --panel: #ffffff;
+    --text: #0f1a2b;
+    --accent: #00a8ff;
+    --danger: #d72638;
+    --muted: #4a5974;
+}
+
+body.dark-mode {
+    --bg: #050b14;
+    --panel: #0b1423;
+    --text: #e9fbff;
+    --accent: #26f2ff;
+    --danger: #ff6b6b;
+    --muted: #a7bddf;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    pointer-events: auto;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--bg), var(--bg) 80%);
+    color: var(--text);
+    display: flex;
+    align-items: stretch;
+    justify-content: stretch;
+}
+
+.warning-container {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    background-color: var(--panel);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    pointer-events: auto;
+}
+
+/* Header - Match Extension Theme */
+.warning-header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: white;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    background: #1e3a8a;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    filter: drop-shadow(0 0 4px rgba(59, 130, 246, 0.6));
+    flex-shrink: 0;
+}
+
+.header-text h1 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+    color: white;
+}
+
+/* Content - Compact Layout */
+.warning-content {
+    flex: 1;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    pointer-events: auto;
+    min-height: 0;
+}
+
+.warning-icon {
+    font-size: 36px;
+    text-align: center;
+    animation: bounce 1s infinite;
+    margin-bottom: 6px;
+    flex-shrink: 0;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+.warning-title {
+    font-size: 18px;
+    color: var(--danger);
+    text-align: center;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+}
+
+/* Compact Details */
+.details-compact {
+    background-color: rgba(215, 38, 56, 0.08);
+    border-left: 3px solid var(--danger);
+    padding: 9px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 0;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.detail-row span:first-child {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.detail-row span:last-child {
+    color: var(--muted);
+}
+
+/* Risk Level Badges */
+.threat-low {
+    color: #16a34a !important;
+    font-weight: 700;
+}
+
+.threat-medium {
+    color: #ca8a04 !important;
+    font-weight: 700;
+}
+
+.threat-high {
+    color: #ea580c !important;
+    font-weight: 700;
+}
+
+.threat-critical {
+    color: #dc2626 !important;
+    font-weight: 700;
+}
+
+/* Dark mode threat colors */
+body.dark-mode .threat-low {
+    color: #4ade80 !important;
+}
+
+body.dark-mode .threat-medium {
+    color: #fbbf24 !important;
+}
+
+body.dark-mode .threat-high {
+    color: #fb923c !important;
+}
+
+body.dark-mode .threat-critical {
+    color: #f87171 !important;
+}
+
+/* Warning Checklist */
+.warning-checklist {
+    background-color: rgba(215, 38, 56, 0.05);
+    border-left: 3px solid var(--danger);
+    padding: 9px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.warning-checklist .check-item {
+    color: var(--text);
+    padding: 3px 0;
+    word-wrap: break-word;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+    flex-shrink: 0;
+    pointer-events: auto !important;
+}
+
+.btn {
+    padding: 9px 10px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    pointer-events: auto !important;
+    min-width: 0;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-safe {
+    background-color: #10b981;
+    color: white;
+}
+
+.btn-safe:hover {
+    background-color: #059669;
+}
+
+.btn-away {
+    background-color: #10b981;
+    color: white;
+}
+
+.btn-away:hover {
+    background-color: #059669;
+}
+
+.btn-warning {
+    background-color: #d72638;
+    color: white;
+}
+
+.btn-warning:hover {
+    background-color: #c71f35;
+}
+
+/* Footer */
+.warning-footer {
+    text-align: center;
+    padding: 8px 12px;
+    font-size: 10px;
+    color: var(--muted);
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+}
+
+.warning-footer p {
+    margin: 2px 0;
+}
+
+/* Dark Mode Header */
+body.dark-mode .warning-header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+}
+
+body.dark-mode .details-compact {
+    background-color: rgba(255, 100, 110, 0.08);
+}
+
+body.dark-mode .warning-checklist {
+    background-color: rgba(255, 100, 110, 0.08);
+}
+
+/* Scrollbar */
+.warning-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.warning-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.warning-content::-webkit-scrollbar-thumb {
+    background: rgba(0, 168, 255, 0.3);
+    border-radius: 3px;
+}
+
+.warning-content::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 168, 255, 0.5);
+}
+/* Detection Analysis Section */
+.detection-analysis {
+    background-color: rgba(0, 168, 255, 0.05);
+    border-radius: 8px;
+    padding: 12px;
+    margin: 8px 0;
+    flex-shrink: 0;
+}
+
+body.dark-mode .detection-analysis {
+    background-color: rgba(38, 242, 255, 0.08);
+}
+
+.analysis-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--accent);
+}
+
+.detection-analysis .check-item {
+    background-color: var(--panel);
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-left: 3px solid var(--accent);
+    word-wrap: break-word;
+}
+
+body.dark-mode .check-item {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.check-item:last-child {
+    margin-bottom: 0;
+}
+
+.check-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+}
+
+.check-icon {
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.check-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.check-value {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-left: auto;
+}
+
+.check-explanation {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 4px 0 0 24px;
+    line-height: 1.4;
+    word-wrap: break-word;
+}
+
+/* Warning state for domain age */
+.check-item.warning {
+    border-left-color: #f59e0b;
+}
+
+.check-item.warning .check-value {
+    color: #f59e0b;
+}
+
+/* Danger state for critical issues */
+.check-item.danger {
+    border-left-color: var(--danger);
+}
+
+.check-item.danger .check-value {
+    color: var(--danger);
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+    .warning-content {
+        padding: 16px;
+    }
+    
+    .warning-header {
+        padding: 14px 16px;
+    }
+    
+    .detail-row {
+        flex-direction: column;
+        gap: 4px;
+    }
+    
+    .check-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+    
+    .check-value {
+        margin-left: 0;
+    }
+    
+    .check-explanation {
+        margin-left: 0;
+    }
+}
+
+/* Responsive adjustments for very large screens */
+@media (min-width: 1200px) {
+    .warning-container {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+}

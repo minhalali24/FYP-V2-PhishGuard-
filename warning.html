@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard - Security Warning</title>
+    <link rel="stylesheet" href="warning.css">
+</head>
+<body>
+    <div class="warning-container">
+        <!-- Header -->
+        <div class="warning-header">
+            <div class="logo">P</div>
+            <div class="header-text">
+                <h1>PhishGuard</h1>
+            </div>
+        </div>
+
+        <!-- Warning Content -->
+        <div class="warning-content">
+            <div class="warning-icon">🛡️</div>
+            <h2 class="warning-title">Phishing Detected</h2>
+            
+            <!-- Compact Details -->
+            <div class="details-compact">
+                <div class="detail-row">
+                    <span>Risk Level:</span>
+                    <span class="threat-critical" id="risk-display">CRITICAL</span>
+                </div>
+                <div class="detail-row">
+                    <span>Phishing Probability:</span>
+                    <span id="confidence-display">--</span>
+                </div>
+            </div>
+
+            <!-- Detection Analysis Section -->
+            <div class="detection-analysis">
+                <h3 class="analysis-title">📊 Detection Analysis</h3>
+                
+                <!-- Domain Age Check -->
+                <div class="check-item" id="domain-age-section" style="display: none;">
+                    <div class="check-header">
+                        <span class="check-icon">📅</span>
+                        <span class="check-label">Domain Age:</span>
+                        <span class="check-value" id="domain-age-value">--</span>
+                    </div>
+                    <p class="check-explanation" id="domain-age-explanation"></p>
+                </div>
+                
+                <!-- SSL Certificate Check -->
+                <div class="check-item" id="ssl-section">
+                    <div class="check-header">
+                        <span class="check-icon">🔒</span>
+                        <span class="check-label">SSL Certificate:</span>
+                        <span class="check-value" id="ssl-value">--</span>
+                    </div>
+                    <p class="check-explanation" id="ssl-explanation"></p>
+                </div>
+            </div>
+
+            <!-- Warning Checklist -->
+            <div class="warning-checklist" id="warning-checklist">
+                <!-- Dynamic warnings will be inserted here -->
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn btn-away" id="safe-button" type="button">Take me away</button>
+                <button class="btn btn-warning" id="continue-button" type="button">Continue anyway</button>
+            </div>
+        </div>
+
+        <div class="warning-footer">
+            <p>PhishGuard | Minhal Ali | APU FYP</p>
+        </div>
+    </div>
+
+    <script src="warning.js"></script>
+</body>
+</html>
