@@ -777,9 +777,49 @@ closeBtn.addEventListener('click', closePopup);
 // Take me away button for phishing detection
 const takeMeAwayBtn = document.getElementById('take-me-away-btn');
 if (takeMeAwayBtn) {
-    takeMeAwayBtn.addEventListener('click', () => {
+    takeMeAwayBtn.addEventListener('click', async () => {
         console.log('[PhishGuard] Take me away clicked');
-        chrome.tabs.update({ url: 'https://www.google.com/' });
+        
+        // Get the phishing URL from the current tab
+        let phishingUrl = null;
+        
+        try {
+            const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+            let urlToCheck = tab.url;
+            
+            // If on warning page, extract the phishing URL from query params
+            if (tab.url.includes('warning.html')) {
+                const warningUrl = new URL(tab.url);
+                const phishingUrlParam = warningUrl.searchParams.get('url');
+                if (phishingUrlParam) {
+                    urlToCheck = decodeURIComponent(phishingUrlParam);
+                }
+            }
+            
+            phishingUrl = urlToCheck;
+        } catch (error) {
+            console.error('[PhishGuard] Could not get URL:', error);
+        }
+        
+        // Add URL to blacklist if we have it
+        if (phishingUrl && phishingUrl.trim().length > 0) {
+            console.log('[PhishGuard] Adding URL to blacklist:', phishingUrl);
+            chrome.runtime.sendMessage({
+                type: 'ADD_TO_BLACKLIST',
+                url: phishingUrl
+            }, (response) => {
+                if (response && response.success) {
+                    console.log('[PhishGuard] ✅ URL added to blacklist:', response.message);
+                } else {
+                    console.warn('[PhishGuard] Failed to add URL to blacklist');
+                }
+                // Redirect to Google regardless of blacklist result
+                chrome.tabs.update({ url: 'https://www.google.com/' });
+            });
+        } else {
+            // No URL to add, just redirect
+            chrome.tabs.update({ url: 'https://www.google.com/' });
+        }
     });
 }
 
