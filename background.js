@@ -815,6 +815,51 @@ chrome.alarms.onAlarm.addListener((alarm) => {
 });
 
 // ============================================================================
+// MESSAGE HANDLER - Add URL to blacklist
+// ============================================================================
+
+chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+    if (request.type === 'ADD_TO_BLACKLIST') {
+        const url = request.url;
+        console.log('[PhishGuard] Received request to add URL to blacklist:', url);
+        
+        // Ensure blacklist is initialized before adding
+        (async () => {
+            try {
+                // Initialize blacklist if not already initialized
+                if (!blacklistInitialized) {
+                    await loadBlacklist();
+                }
+                
+                // Check if URL is already in blacklist (prevent duplicates)
+                const checkResult = localBlacklist.checkUrl(url);
+                if (checkResult.found) {
+                    console.log('[PhishGuard] ⚠️ URL already in blacklist - skipping duplicate:', checkResult.message);
+                    sendResponse({ success: true, message: 'URL already in blacklist (duplicate prevented)', duplicate: true });
+                    return;
+                }
+                
+                // Add to blacklist (method also checks for duplicates internally)
+                const added = await localBlacklist.addToBlacklist(url);
+                if (added) {
+                    console.log('[PhishGuard] ✅ URL added to blacklist successfully');
+                    sendResponse({ success: true, message: 'URL added to blacklist', duplicate: false });
+                } else {
+                    console.log('[PhishGuard] URL was already in blacklist (duplicate prevented)');
+                    sendResponse({ success: true, message: 'URL already in blacklist (duplicate prevented)', duplicate: true });
+                }
+            } catch (error) {
+                console.error('[PhishGuard] Failed to add URL to blacklist:', error);
+                sendResponse({ success: false, message: error.message });
+            }
+        })();
+        
+        // Return true to indicate we will send a response asynchronously
+        return true;
+    }
+});
+
+// ============================================================================
 // STARTUP
 // ============================================================================
 
