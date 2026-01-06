@@ -461,7 +461,26 @@ function setupButtons(phishingUrl) {
         safeButton.addEventListener('click', function(e) {
             console.log('[PhishGuard] Safe button clicked');
             e.preventDefault();
-            window.location.href = 'https://www.google.com/';
+            
+            // Add URL to blacklist before redirecting
+            if (phishingUrl && phishingUrl.trim().length > 0) {
+                console.log('[PhishGuard] Adding URL to blacklist:', phishingUrl);
+                chrome.runtime.sendMessage({
+                    type: 'ADD_TO_BLACKLIST',
+                    url: phishingUrl
+                }, (response) => {
+                    if (response && response.success) {
+                        console.log('[PhishGuard] ✅ URL added to blacklist:', response.message);
+                    } else {
+                        console.warn('[PhishGuard] Failed to add URL to blacklist');
+                    }
+                    // Redirect to Google regardless of blacklist result
+                    window.location.href = 'https://www.google.com/';
+                });
+            } else {
+                // No URL to add, just redirect
+                window.location.href = 'https://www.google.com/';
+            }
         });
         console.log('[PhishGuard] Safe button ready');
     }
@@ -573,7 +592,30 @@ document.addEventListener('keydown', function(event) {
     if (event.key === 'Escape') {
         console.log('[PhishGuard] ESC pressed - redirecting to safety');
         event.preventDefault();
-        window.location.href = 'https://www.google.com/';
+        
+        // Get phishing URL from query params
+        const phishingUrl = getQueryParam('url');
+        const decodedUrl = phishingUrl ? decodeURIComponent(phishingUrl) : null;
+        
+        // Add URL to blacklist if available
+        if (decodedUrl && decodedUrl.trim().length > 0) {
+            console.log('[PhishGuard] Adding URL to blacklist (ESC):', decodedUrl);
+            chrome.runtime.sendMessage({
+                type: 'ADD_TO_BLACKLIST',
+                url: decodedUrl
+            }, (response) => {
+                if (response && response.success) {
+                    console.log('[PhishGuard] ✅ URL added to blacklist:', response.message);
+                } else {
+                    console.warn('[PhishGuard] Failed to add URL to blacklist');
+                }
+                // Redirect to Google regardless of blacklist result
+                window.location.href = 'https://www.google.com/';
+            });
+        } else {
+            // No URL to add, just redirect
+            window.location.href = 'https://www.google.com/';
+        }
     }
     
     // ENTER key = Submit (browser default, don't override)
